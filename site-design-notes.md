@@ -6,15 +6,17 @@ A record of how the site is built, why it looks the way it does, and what's stil
 
 ## The site in one paragraph
 
-A small, hand-written static site (HTML + one `style.css`, no framework) for Ely José Couto, a Portuguese writer of horror, weird fiction and occasional SFF. The main audience is **literary agents and editors**: the site exists to present the novels, especially *It Crawls Under Your Skin*, which is seeking representation. It should feel **amateur-ish but polished**: made by a person, not a template or an AI, with some of Ely's personality showing through at a modest professional level. It should also hint at the writing itself: **philosophical, terrifying, a little macabre, with dry humor**.
+A small, hand-written static site (HTML + one `style.css`, no framework) for Ely José Couto, a Portuguese writer of horror, weird fiction and occasional SFF. The main audience is **literary agents and editors**: the site exists to present the novels, especially *It Crawls Under Your Skin* and *Synthesis of Flesh*, both seeking representation. It should feel **amateur-ish but polished**: made by a person, not a template or an AI, with some of Ely's personality showing through at a modest professional level. It should also hint at the writing itself: **philosophical, terrifying, a little macabre, with dry humor**.
 
 ## Pages
 
 | File | What it is |
 |---|---|
-| `index.html` | Home: handwritten name + portrait, genre tagline, short bio, novels shelf, latest short stories, about link, socials |
-| `novels.html` | Both novels with covers, genre lines and status |
+| `index.html` | Home: handwritten name + portrait, genre tagline, short bio, novels shelf (with "homemade covers" note and an "In development" line), latest short stories, about link, socials |
+| `novels.html` | Both novels with covers, genre lines, status, hooks and links; "In Development" section for the trilogy |
 | `it-crawls-under-your-skin.html` | Book page: cover beside title, query-style blurb, comps, details, excerpt panel |
+| `as-only-saints-have-heard.html` | Trilogy page (in development): series pitch, three books with empty cover slots, excerpt. Tagline/excerpt: "In twenty-three seconds, the Telluric Empire fell." Genre: science fantasy. Other text is "words words words" filler, marked with `<!-- PLACEHOLDER -->` comments. Linked from novels ("In Development") and about |
+| `synthesis-of-flesh.html` | Second book page, same layout (hook, blurb, comps, details, excerpt). 59k words, Weird Horror |
 | `short-stories.html` | Compact list of stories, genres hanging in the left margin on wide screens, poems section |
 | `about.html` | Biography with large round portrait, current projects, contact, socials with Ely's rant |
 | `style.css` | Everything visual |
@@ -140,7 +142,7 @@ Free tiers and features change, so check current versions.
 ## Open ideas and to-dos
 
 **Content to fill in**
-- *Synthesis of Flesh*: add a one-line hook on the home shelf (there's an HTML comment marking the spot). When it gets its own page, point its links there.
+- ~~*Synthesis of Flesh*: hook and own page~~ Done (Dec 2026): hook on home shelf and novels page, own page `synthesis-of-flesh.html`, 59k words, status "Seeking representation".
 - Covers and portrait: confirm the image files are in place.
 
 **Ideas suggested but not yet done**
@@ -156,7 +158,26 @@ Free tiers and features change, so check current versions.
 - On the book page, the details list repeats genre and status; could become a single contact line.
 - Short stories metadata wording is inconsistent ("SF Horror" vs "Science fiction | Philosophy", different date formats). Ely chose to keep the visible text as is.
 
+---
+
+## Change log
+
+### 2026-12-09/10
+- **Synthesis of Flesh finished.** Own page `synthesis-of-flesh.html` with Ely's query text, comps and an excerpt (the "shadows and reflections" monologue). Word count 57k → **59k** everywhere. Status "Final revision" → **"Seeking representation"** (chosen by Claude, not yet confirmed by Ely). Short genre line kept as "weird slash absurd horror"; details list says "Weird Horror" (from the query). Hook on home shelf and novels page: *Euphos has met God, and she'll use it to end humanity.*
+- **About page:** seeking representation for both novels; removed the sentence saying the blob-of-flesh novel is still being written; trilogy now named and linked, "epic sci-fi fantasy" → "science fantasy".
+- **Excerpts:** emphasis inside an italic excerpt turns upright (`blockquote em { font-style: normal; }`), so an italic word in the manuscript still stands out.
+- **Trilogy page** `as-only-saints-have-heard.html` (in development): *Undine's Angels*, *Salamander's Demons*, *Salandine's God*. Genre "science fantasy". Tagline and excerpt: *In twenty-three seconds, the Telluric Empire fell.* Everything else is "words words words" filler; word counts are "00k"; covers are empty tinted 2:3 slots (`.cover-placeholder`).
+- **Home page:** one small line under the shelf, *In development: As Only Saints Have Heard, a science fantasy trilogy.*, with 1.5rem space above (`.home .wip`). A WIP tab in the nav was discussed and rejected (keeps focus on the queryable novels; nav stays at three links).
+- **Cover disclaimer:** *homemade cover, please don't judge*, tiny grey italics (`.cover-note`, 0.7rem). Above each cover on the novels page and both book pages. On the home page it appears once instead, as *homemade covers, please don't judge*, under the "Be welcome, Agents and Editors!" line.
+
+### Still open
+- Confirm status "Seeking representation" for *Synthesis of Flesh*, and the 59k count.
+- Which trilogy book the Telluric Empire line comes from (caption currently says the series).
+- Hide "00k words" on the trilogy page until real counts exist?
+- If the site is live, the trilogy page shows filler text publicly.
+
 **Rejected on purpose**
 - A full-screen intro on mobile with an arrow to scroll to the novels. It hides the most important content behind a tap and looks like a template.
 - A hamburger menu on mobile. The three links fit on one line.
 - Handwritten nav links or novel titles (see above).
+- A WIP tab in the nav (see change log).

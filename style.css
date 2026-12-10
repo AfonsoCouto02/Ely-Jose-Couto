@@ -99,6 +99,8 @@ a:focus-visible { outline: 2px solid var(--bruise); outline-offset: 3px; border-
 .back { font-size: 1rem; margin-bottom: 2.5rem; }
 blockquote { margin: 0 0 1rem; padding: 0; }
 blockquote p { font-style: italic; }
+/* Emphasis inside an italic quote turns upright, so it still stands out */
+blockquote em, blockquote i { font-style: normal; }
 
 /* Sections: a hairline and a small italic label, all inside the column */
 .block {
@@ -118,6 +120,8 @@ blockquote p { font-style: italic; }
 .home .block { border-top: 0; padding-top: 0; margin-top: 3.5rem; }
 .home .block p { margin-bottom: 0.5rem; }
 .section-intro { margin-bottom: 1.25rem !important; }
+/* Home: the in-development line gets some air below the novels shelf */
+.home .wip { margin-top: 1.5rem; }
 .links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
 /* Home nav lines up on the right, like the other pages */
 .home .shelf { background: transparent; border: 0; gap: 0.75rem; }
@@ -175,7 +179,7 @@ blockquote p { font-style: italic; }
   font-size: 1rem;
   line-height: 1.5;
 }
-.shelf-book > a { display: block; }
+.shelf-book > a, .cover-wrap > a { display: block; }
 .shelf-book h3 { font-size: 1.2rem; margin: -0.15rem 0 0.3rem; }
 .shelf-book p { margin-bottom: 0.4rem; }
 .shelf-book .meta { font-size: 0.9rem; }
@@ -217,6 +221,12 @@ dl.details dd { margin: 0; }
 .find a:hover { color: var(--bruise); }
 .poem { white-space: pre-line; font-size: 1.0625rem; line-height: 1.7; margin-top: 1rem; }
 .placeholder { background: var(--bruise-soft); padding: 0 0.2em; }
+/* Empty cover slot until a real cover exists (series page) */
+/* Tiny disclaimer above each cover: the covers are homemade */
+.cover-note { font-size: 0.7rem; line-height: 1.25; font-style: italic; font-weight: 400; color: var(--muted); margin: 0 0 0.3rem !important; }
+/* Home: the disclaimer sits once under the novels intro instead of above each cover */
+.home .home-cover-note { margin: 0 0 1.25rem !important; }
+.cover-placeholder { width: 100%; aspect-ratio: 2 / 3; background: var(--bruise-soft); border: 1px solid var(--rule); }
 
 /* Footer */
 .site-footer {
